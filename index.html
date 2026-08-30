@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Pengaduan Fasilitas Sekolah</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="brand">
+                <i class='bx bx-paper-plane icon-logo'></i>
+                <h2>Pengaduan<span>Siswa</span></h2>
+            </div>
+            <p class="subtitle">Laporkan masalah fasilitas sekolah dengan cepat dan mudah.</p>
+
+            <form id="complaintForm">
+                <div class="input-box">
+                    <label for="studentName"><i class='bx bx-user'></i> Nama Siswa</label>
+                    <input type="text" id="studentName" required placeholder="Contoh: Budi Santoso">
+                </div>
+
+                <div class="input-box">
+                    <label for="studentClass"><i class='bx bx-book-alt'></i> Kelas</label>
+                    <input type="text" id="studentClass" required placeholder="Contoh: XII RPL 1">
+                </div>
+
+                <div class="input-row">
+                    <div class="input-box">
+                        <label for="category"><i class='bx bx-category'></i> Kategori</label>
+                        <select id="category" required>
+                            <option value="" disabled selected>Pilih...</option>
+                            <option value="Fasilitas Kelas">Fasilitas Kelas</option>
+                            <option value="Laboratorium">Laboratorium</option>
+                            <option value="Toilet & Sanitas">Toilet & Sanitasi</option>
+                            <option value="Olahraga">Olahraga</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                    </div>
+
+                    <div class="input-box">
+                        <label for="priority"><i class='bx bx-error-circle'></i> Prioritas</label>
+                        <select id="priority" required>
+                            <option value="Rendah">Rendah</option>
+                            <option value="Sedang" selected>Sedang</option>
+                            <option value="Tinggi">Tinggi</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-box">
+                    <label for="content"><i class='bx bx-detail'></i> Detail Pengaduan</label>
+                    <textarea id="content" rows="4" required placeholder="Jelaskan kerusakan/keluhan..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <i class='bx bx-send'></i> Kirim Laporan
+                </button>
+            </form>
+        </aside>
+
+        <main class="content-area">
+            <header class="content-header">
+                <div>
+                    <h3>Daftar Laporan</h3>
+                    <p>Pantau status dan riwayat pengaduan fasilitas</p>
+                </div>
+                <div class="filter-box">
+                    <i class='bx bx-filter-alt'></i>
+                    <select id="filterPriority">
+                        <option value="Semua">Semua Prioritas</option>
+                        <option value="Tinggi">Tinggi</option>
+                        <option value="Sedang">Sedang</option>
+                        <option value="Rendah">Rendah</option>
+                    </select>
+                </div>
+            </header>
+
+            <div class="cards-grid" id="complaintGrid">
+                </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
